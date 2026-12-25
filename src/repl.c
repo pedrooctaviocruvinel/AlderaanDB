@@ -1,10 +1,25 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "repl.h"
+#include "tokenizer.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+static void print_tokens(const char *line)
+{
+    struct tokenizer tokenizer = {.position = line};
+
+    struct token token = tokenizer_next(&tokenizer);
+
+    while (token.type != TOKEN_END)
+    {
+        printf("%-6s %.*s\n", token_type_name(token.type), (int)token.length, token.start);
+
+        token = tokenizer_next(&tokenizer);
+    }
+}
 
 static int handle_line(const char *line)
 {
@@ -17,7 +32,7 @@ static int handle_line(const char *line)
         return 0;
     }
 
-    printf("You typed: %s\n", line);
+    print_tokens(line);
 
     return 1;
 }
