@@ -17,4 +17,5 @@ make run
 Other commands:
 
 - `make`: build only, the program goes to `build/alderaandb`
+- `make test`: build and run the automatic tests
 - `make clean`: delete the `build/` folder
