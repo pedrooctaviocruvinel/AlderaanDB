@@ -11,7 +11,7 @@ $(BIN): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
 $(BUILD)/%.o: src/%.c | $(BUILD)
-	$(CC) -std=c11 $(CFLAGS) -MMD -MP -c $< -o $@
+	$(CC) -std=c11 -Iinclude $(CFLAGS) -MMD -MP -c $< -o $@
 
 $(BUILD):
 	mkdir -p $@

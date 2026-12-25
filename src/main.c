@@ -1,8 +1,8 @@
-#include <stdio.h>
+#include "repl.h"
 
 int main(void)
 {
-    puts("Hello, world!");
+    repl_run();
 
     return 0;
 }
